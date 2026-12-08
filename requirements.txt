@@ -1,0 +1,13 @@
+# Versions tested together (CPU test suite, Python 3.12). Install a CUDA build of
+# PyTorch for real training: https://pytorch.org/get-started/locally/
+torch>=2.4,<2.6
+transformers==4.46.3
+peft==0.13.2
+trl==0.12.2
+accelerate==1.1.1
+datasets==3.1.0
+bitsandbytes==0.44.1
+sentencepiece>=0.2
+scipy>=1.11
+tensorboard>=2.15
+pyyaml>=6.0

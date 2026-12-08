@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "llama2-qlora"
+version = "0.2.0"
+description = "QLoRA fine-tuning of Llama 2 chat models with transformers, PEFT, TRL and bitsandbytes"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "Faizan Munsaf" }]
+
+[project.scripts]
+llama2-qlora-train = "llama2_qlora.train:main"
+llama2-qlora-infer = "llama2_qlora.infer:main"
+llama2-qlora-eval = "llama2_qlora.evaluate:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+extend-exclude = ["notebooks"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]

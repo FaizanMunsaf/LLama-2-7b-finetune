@@ -1,0 +1,4 @@
+# Exact notebook setup: train on all 141 rows, no held-out split.
+# evaluate.py needs a held-out split, so use configs/default.yaml for train + eval.
+data:
+  test_size: 0.0

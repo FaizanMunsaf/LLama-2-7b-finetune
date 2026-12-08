@@ -1,0 +1,8 @@
+# Example of swapping the base model. NOT run by the author: no results are claimed for it.
+# TinyLlama-1.1B-Chat is ungated and fits small GPUs. Its own chat template differs from
+# Llama 2's [INST] format; this example keeps the Llama 2 format used by the dataset.
+model:
+  base_model: TinyLlama/TinyLlama-1.1B-Chat-v1.0
+  new_model: TinyLlama-1.1B-bootcamp-qlora
+lora:
+  target_modules: [q_proj, k_proj, v_proj, o_proj]

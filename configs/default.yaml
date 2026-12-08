@@ -1,0 +1,52 @@
+# Default run: same model, dataset and hyperparameters as the original 2023 notebook
+# (notebooks/llama2_7b_qlora_finetune.ipynb). Only addition: 10% held-out split for evaluate.py.
+
+model:
+  base_model: meta-llama/Llama-2-7b-chat-hf   # gated: accept the license on Hugging Face first
+  new_model: Llama-2-7b-chat-finetune-test
+  device_map: auto
+
+data:
+  dataset_name: mrzaid/bootcamp_qna           # 141 rows, already in <s>[INST] q [/INST] a</s> format
+  split: train
+  text_field: text
+  system_prompt: null
+  test_size: 0.1                              # notebook used 0.0 (trained on all rows)
+  seed: 42
+
+lora:
+  r: 64
+  alpha: 16
+  dropout: 0.1
+  bias: none
+  target_modules: null                        # PEFT default for Llama: q_proj, v_proj
+
+quant:
+  load_in_4bit: true
+  bnb_4bit_quant_type: nf4
+  bnb_4bit_compute_dtype: float16
+  bnb_4bit_use_double_quant: false
+
+train:
+  output_dir: ./results
+  num_train_epochs: 15
+  max_steps: -1
+  per_device_train_batch_size: 4
+  per_device_eval_batch_size: 4
+  gradient_accumulation_steps: 1
+  gradient_checkpointing: true
+  max_grad_norm: 0.3
+  learning_rate: 0.0002
+  weight_decay: 0.001
+  optim: paged_adamw_32bit
+  lr_scheduler_type: cosine
+  warmup_ratio: 0.03
+  group_by_length: true
+  save_steps: 0
+  logging_steps: 25
+  fp16: false
+  bf16: false                                 # set true on Ampere+ GPUs (A100, RTX 30xx/40xx)
+  max_seq_length: 1024
+  packing: false
+  report_to: tensorboard
+  seed: 42
